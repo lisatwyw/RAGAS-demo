@@ -14,6 +14,7 @@ from config import DATA_DIR, get_embeddings
 
 
 def load_patients() -> dict:
+    print( "DATA_DIR", DATA_DIR)
     return json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))
 
 

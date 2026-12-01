@@ -25,7 +25,7 @@ Example of a *customer support agent*
 <table>
 <tr>
 
-<td width="40%" valign="top">  
+<td width="20%" valign="top">  
 <img width="334" height="624" alt="image" src="https://github.com/user-attachments/assets/0553918f-77ea-4d29-ba5d-d134cdd9df74" />
 
 <div>  
@@ -52,7 +52,7 @@ flowchart TD
 
 </td>
 
-<td width="40%" valign="top">  
+<td width="80%" valign="top">  
 
 ```
 from typing import TypedDict

@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from langchain_core.documents import Document
 from langchain_core.vectorstores import InMemoryVectorStore
 
+from pathlib import Path
 import os, sys
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 

@@ -28,6 +28,26 @@ Example of a *customer support agent*
 <td width="40%" valign="top">  
 <img width="334" height="624" alt="image" src="https://github.com/user-attachments/assets/0553918f-77ea-4d29-ba5d-d134cdd9df74" />
 
+<!-- mermaid live
+
+flowchart TD
+    A([START: Customer Question]) --> B[Classify Question]
+
+    B --> C{Conditional Routing}
+
+    C -->|Billing| D[Billing Agent]
+    C -->|Technical| E[Technical Agent]
+
+    D --> F[Billing Response]
+    E --> G[Technical Response]
+
+    F --> H([END])
+    G --> H
+
+-->
+
+
+
 </td>
 
 <td width="40%" valign="top">  

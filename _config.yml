@@ -10,7 +10,7 @@ include:
   - LICENSE.md
 markdown: GFM
 show_downloads: false
-theme: jekyll-theme-time-machine  
+theme: jekyll-theme-tactile
 github:
   is_project_page: false
 

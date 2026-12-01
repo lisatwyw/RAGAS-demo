@@ -6,7 +6,7 @@ RAGAS-demos
 | LangChain | Provides tools to implement vector databases, doc loaders |
 | LangGraph | Orchestrate AI workflows and agents <br /> Graphs are used to implement as execution can follow different paths depending on the situation. |
 | LangSmith | "Craftsmanship'': Test and debug  | 
-| RAGAS | Evaluate how well your RAG works |
+| RAGAS | Evaluate how well RAG works |
 
 Live demo deployed on [Posit Cloud](https://lisatwyw-ragas-demo.share.connect.posit.cloud)
 
@@ -17,6 +17,12 @@ Live demo deployed on [Posit Cloud](https://lisatwyw-ragas-demo.share.connect.po
 
 <br/>
 <br/>
+
+
+<details>
+    
+</details>
+
 
 <details>
 
@@ -30,25 +36,6 @@ Example of a *customer support agent*
 <td width="20%" valign="top">  
 <img width="334" height="624" alt="image" src="https://github.com/user-attachments/assets/0553918f-77ea-4d29-ba5d-d134cdd9df74" />
 
-<div>  
-    
-```
-flowchart TD
-    A([START: Customer Question]) --> B[Classify Question]
-
-    B -> C{Conditional Routing}
-
-    C ->|Billing| D[Billing Agent]
-    C ->|Technical| E[Technical Agent]
-
-    D -> F[Billing Response]
-    E -> G[Technical Response]
-
-    F -> H([END])
-    G -> H
-```
-
-</div>
 
 
 
@@ -116,6 +103,26 @@ result = graph.invoke({
 print(result["answer"])
 ```
 </td>
+
+<div>  
+    
+```
+flowchart TD
+    A([START: Customer Question]) --> B[Classify Question]
+
+    B -> C{Conditional Routing}
+
+    C ->|Billing| D[Billing Agent]
+    C ->|Technical| E[Technical Agent]
+
+    D -> F[Billing Response]
+    E -> G[Technical Response]
+
+    F -> H([END])
+    G -> H
+```
+
+</div>
 </tr>  
 </table>
 

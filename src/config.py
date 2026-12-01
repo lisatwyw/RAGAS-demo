@@ -12,7 +12,7 @@ PROVIDER = os.getenv("LLM_PROVIDER", "gemini").lower()
 IS_GEMINI = PROVIDER == "gemini"
 CHAT_MODEL = os.getenv("CHAT_MODEL", "gemini-3.5-flash-lite" if IS_GEMINI else "gpt-4o-mini")
 EMBED_MODEL = os.getenv("EMBED_MODEL", "gemini-embedding-001" if IS_GEMINI else "text-embedding-3-small")
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 
 print( "Base dir:",BASE_DIR )

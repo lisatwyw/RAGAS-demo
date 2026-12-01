@@ -15,6 +15,8 @@ EMBED_MODEL = os.getenv("EMBED_MODEL", "gemini-embedding-001" if IS_GEMINI else 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 
+print( "Base dir:",BASE_DIR )
+
 MAX_AGENT_STEPS = int(os.getenv("MAX_AGENT_STEPS", "6"))   # LLM calls per question before forcing an answer
 MAX_REVISIONS = int(os.getenv("MAX_REVISIONS", "1"))       # verifier-triggered rewrites
 

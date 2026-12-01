@@ -23,7 +23,23 @@ _limiter = InMemoryRateLimiter(requests_per_second=CHAT_RPM / 60, max_bucket_siz
 
 
 def google_api_key() -> str | None:
-    return os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+    key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+    return key.strip().strip("\"'").strip() if key else None  # tolerate stray quotes/whitespace/newlines
+
+
+def key_kind(key: str | None) -> str:
+    """Classify a key by prefix (never prints it) to catch the most common mistakes."""
+    if not key:
+        return "missing"
+    if "paste-your" in key or key.endswith("..."):
+        return "placeholder (not a real key)"
+    if key.startswith("AIza"):
+        return "legacy AIza key"
+    if key.startswith("AQ."):
+        return "new AQ. key"
+    if key.startswith(("hf_", "lsv2_", "sk-")):
+        return "WRONG KIND of key (Hugging Face / LangSmith / OpenAI), not a Gemini key"
+    return "unrecognized format"
 
 
 def has_api_key() -> bool:
@@ -34,8 +50,10 @@ def get_llm():
     if IS_GEMINI:
         from langchain_google_genai import ChatGoogleGenerativeAI
 
-        return ChatGoogleGenerativeAI(model=CHAT_MODEL, temperature=0, google_api_key=google_api_key(),
-                                      max_retries=5, rate_limiter=_limiter)
+        # Gemini 3.x models use fixed sampling defaults and warn if temperature is passed
+        extra = {} if CHAT_MODEL.startswith("gemini-3") else {"temperature": 0}
+        return ChatGoogleGenerativeAI(model=CHAT_MODEL, google_api_key=google_api_key(),
+                                      max_retries=5, rate_limiter=_limiter, **extra)
     from langchain_openai import ChatOpenAI
 
     return ChatOpenAI(model=CHAT_MODEL, temperature=0)

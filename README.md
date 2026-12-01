@@ -103,8 +103,11 @@ result = graph.invoke({
 print(result["answer"])
 ```
 </td>
+</tr>  
+</table>
 
-<div>  
+
+<details>
     
 ```
 flowchart TD
@@ -122,10 +125,6 @@ flowchart TD
     G -> H
 ```
 
-</div>
-</tr>  
-</table>
-
-
+</details>
   
 </details>

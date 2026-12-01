@@ -1,0 +1,15 @@
+# Site settings
+title: RAGAS demo
+description: A short summary of what your site is about.
+baseurl: "" # Leave as "" if using a custom domain or user site (yourusername.github.io)
+
+# Theme (uses a built-in GitHub Pages theme)
+theme: jekyll-theme-dinky
+
+# Build settings
+markdown: kramdown
+
+# Plugins (must be supported by GitHub Pages unless using GitHub Actions)
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag

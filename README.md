@@ -5,7 +5,7 @@ RAGAS-demos
 | :-- | :-- |
 | LangChain | Provides tools to implement vector databases, doc loaders |
 | LangGraph | Orchestrate AI workflows and agents <br /> Graphs are used to implement as execution can follow different paths depending on the situation. |
-| LangSmith | ``Craftsmanship'': Test and debug  | 
+| LangSmith | "Craftsmanship'': Test and debug  | 
 | RAGAS | Evaluate how well your RAG works |
 
 

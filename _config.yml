@@ -8,10 +8,9 @@ relative_links:
 include:
   - README.md
   - LICENSE.md
-title: SAIL Initiatives
 markdown: GFM
 show_downloads: false
-theme: jekyll-theme-modernist  
+theme: jekyll-theme-tactile  
 github:
   is_project_page: false
 
@@ -23,6 +22,6 @@ github:
 # jekyll-theme-midnight      <-- dark
 # jekyll-theme-tactile
 # jekyll-theme-time-machine
-#
+# jekyll-theme-modernist     <-- narrow; blueish mordern look
 # 
 # others:                  <-- https://github.com/pages-themes

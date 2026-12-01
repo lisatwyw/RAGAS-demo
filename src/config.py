@@ -12,7 +12,8 @@ PROVIDER = os.getenv("LLM_PROVIDER", "gemini").lower()
 IS_GEMINI = PROVIDER == "gemini"
 CHAT_MODEL = os.getenv("CHAT_MODEL", "gemini-3.5-flash-lite" if IS_GEMINI else "gpt-4o-mini")
 EMBED_MODEL = os.getenv("EMBED_MODEL", "gemini-embedding-001" if IS_GEMINI else "text-embedding-3-small")
-DATA_DIR = Path(__file__).parent / "data"
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
 
 MAX_AGENT_STEPS = int(os.getenv("MAX_AGENT_STEPS", "6"))   # LLM calls per question before forcing an answer
 MAX_REVISIONS = int(os.getenv("MAX_REVISIONS", "1"))       # verifier-triggered rewrites

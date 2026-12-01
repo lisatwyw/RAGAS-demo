@@ -1,15 +1,28 @@
 # Site settings
 title: RAGAS demo
-description: A short summary of what your site is about.
-baseurl: "" # Leave as "" if using a custom domain or user site (yourusername.github.io)
-
-# Theme (uses a built-in GitHub Pages theme)
-theme: jekyll-theme-dinky
-
-# Build settings
-markdown: kramdown
-
-# Plugins (must be supported by GitHub Pages unless using GitHub Actions)
 plugins:
-  - jekyll-feed
-  - jekyll-seo-tag
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: true
+include:
+  - README.md
+  - LICENSE.md
+title: SAIL Initiatives
+markdown: GFM
+show_downloads: false
+theme: jekyll-theme-modernist  
+github:
+  is_project_page: false
+
+# jekyll-theme-minimal       <-- blue
+# jekyll-theme-hacker        <-- black background with typewriter font
+# jekyll-theme-architect     <-- handwriting-like font
+# jekyll-theme-merlot        <-- scrolls as decorations
+# jekyll-theme-cayman        <-- green/blue top banner 
+# jekyll-theme-midnight      <-- dark
+# jekyll-theme-tactile
+# jekyll-theme-time-machine
+#
+# 
+# others:                  <-- https://github.com/pages-themes

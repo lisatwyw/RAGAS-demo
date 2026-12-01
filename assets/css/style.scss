@@ -4,10 +4,10 @@
 @import "{{ site.theme }}";
 
 .inner {
-    max-width: 1200px;
-    width: 95%;
+    max-width: 1200px !important;
+    width: 95% !important;
 }
 
 #main_content {
-    padding: 20px;
+    padding: 20px !important;
 }

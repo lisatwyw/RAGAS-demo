@@ -8,11 +8,13 @@ RAGAS-demos
 | LangSmith | "Craftsmanship'': Test and debug  | 
 | RAGAS | Evaluate how well your RAG works |
 
+Live demo deployed on [Posit Cloud](https://lisatwyw-ragas-demo.share.connect.posit.cloud)
 
-
-<img width="1356" height="470" alt="image" src="https://github.com/user-attachments/assets/b37b93aa-d32d-4677-a2d1-6eb33e51fea6" />
 
 <br/>
+<br/>
+<img width="1356" height="470" alt="image" src="https://github.com/user-attachments/assets/b37b93aa-d32d-4677-a2d1-6eb33e51fea6" />
+
 <br/>
 <br/>
 

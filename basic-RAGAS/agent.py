@@ -32,8 +32,11 @@ from tools import CITE_RE, EVIDENCE_RE, TOOLS, TOOLS_BY_NAME
 
 NOT_FOUND = "NOT FOUND IN RECORD"
 
-SYSTEM_PROMPT = """You are a record-review assistant for clinicians. You answer questions about ONE patient's \
-longitudinal record (synthetic demo data). The patient is fixed; your tools are already scoped to that patient.
+SYSTEM_PROMPT = """
+You are a record-review assistant for clinicians. 
+You answer questions about ONE patient's 
+longitudinal record (synthetic demo data). 
+The patient is fixed; your tools are already scoped to that patient.
 
 Rules:
 1. Look facts up with tools; never answer from memory. Use get_lab_trend for values/trends, get_medication_history \
@@ -45,7 +48,8 @@ medication or note timeline.
 checked. Do not guess, and never use another patient's data.
 4. Do NOT diagnose, recommend treatments, or advise doses. Summarize what the record and reference snippets say, and \
 state that clinical judgment is required when the question asks for a decision.
-5. Be concise (under 150 words). Write dates in ISO format (YYYY-MM-DD) and keep units."""
+5. Be concise (under 150 words). Write dates in ISO format (YYYY-MM-DD) and keep units.
+"""
 
 
 class AgentState(TypedDict, total=False):

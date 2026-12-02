@@ -23,6 +23,13 @@ Multi-user notes:
   here in `guard`, so the agent itself refuses a patient the user is not assigned to (defence in depth).
 - A semaphore caps simultaneous runs per process so a burst of users queues politely instead of piling LLM calls.
 """
+
+import sys
+sys.path.append(str(Path(__file__).resolve().parent.parent)) # for DATA_DIR
+sibling_dir = Path(__file__).resolve().parent.parent / "basic-RAGAS" # for tools.py
+sys.path.append(str(sibling_dir))
+
+
 import threading
 import time
 import uuid

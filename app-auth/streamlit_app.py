@@ -13,11 +13,12 @@ from config import AUTH_REQUIRED, has_api_key, has_supabase
 from data_store import get_store, load_patients
 from observability import flush, log_feedback
 from safety import DISCLAIMER
-from tools import CITE_RE
 
 sys.path.append(str(Path(__file__).resolve().parent.parent)) # for DATA_DIR
 sibling_dir = Path(__file__).resolve().parent.parent / "basic-RAGAS" # for tools.py
 sys.path.append(str(sibling_dir))
+
+from tools import CITE_RE
 
 # --------------------------------------------------
 # Configuration

@@ -1,7 +1,11 @@
 
 """Guardrails: emergency short-circuit, directive-language detection, numeric grounding, and trace redaction."""
-import re
+import re, sys
 import threading
+
+sys.path.append(str(Path(__file__).resolve().parent.parent)) # for DATA_DIR
+sibling_dir = Path(__file__).resolve().parent.parent / "basic-RAGAS" # for tools.py
+sys.path.append(str(sibling_dir))
 
 from tools import CITE_RE
 

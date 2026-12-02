@@ -15,7 +15,8 @@ from langchain_core.vectorstores import InMemoryVectorStore
 
 import os, sys
 from pathlib import Path
-sys.path.append(str(Path(__file__).resolve().parent.parent))
+
+
 from config import DATA_DIR, get_embeddings
 
 

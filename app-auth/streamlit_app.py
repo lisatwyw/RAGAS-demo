@@ -3,7 +3,7 @@
 Synthetic data only. Do not enter real patient information.
 """
 
-import time
+import time, sys
 
 import streamlit as st
 

@@ -110,8 +110,8 @@ def login_view():
     if st.session_state.get("flash"):
         st.warning(st.session_state.pop("flash"))
     with st.form("login_form"):
-        email = st.text_input("Email")
-        password = st.text_input("Password", type="password")
+        email = st.text_input("Email", value="hello@mcg.ca")
+        password = st.text_input("Password", type="password", value="1234")
         go = st.form_submit_button("Sign in", type="primary", use_container_width=True)
     if go:
         try:

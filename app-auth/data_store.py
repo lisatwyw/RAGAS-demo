@@ -14,6 +14,11 @@ from langchain_core.vectorstores import InMemoryVectorStore
 
 from config import DATA_DIR, get_embeddings
 
+import os, sys
+from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+
+
 _PATIENT_LOCK = threading.Lock()
 _STORE_LOCK = threading.Lock()
 _PATIENTS: dict | None = None

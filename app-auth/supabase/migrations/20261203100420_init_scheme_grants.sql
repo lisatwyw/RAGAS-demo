@@ -82,6 +82,13 @@ $$;
 revoke all on function public.check_and_record_usage(int, int) from public, anon;
 grant execute on function public.check_and_record_usage(int, int) to authenticated;
  
-grant usage on schema public to authenticated;
-grant select on table public.care_team to authenticated;
-grant select, insert on table public.audit_log to authenticated;
+-- App runtime role (`authenticated`)
+grant usage on schema public to authenticated; -- Permit public to look up tables and functions
+grant select on table public.care_team to authenticated; -- Permit select care_team for authenticated users
+grant select, insert on table public.audit_log to authenticated; -- Permit insertion of entries into audit_log
+
+-- Admin / seeding role (`service_role`)
+grant usage on schema public to service_role; -- Permit admins to look up tables and functions
+grant all on table public.care_team to service_role; -- Permit admins all privileges
+grant all on table public.audit_log to service_role;
+grant all on table public.usage_events to service_role;

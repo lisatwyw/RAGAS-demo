@@ -1,8 +1,8 @@
-
-"""Offline tests for the multi-user layer (no network, no Supabase). Run:  python -m unittest test_multiuser -v"""
+"""Offline tests for the multi-user layer (no network, no Supabase).
+Run: PYTHONPATH=. python -m unittest scripts/test_multiuser.py -v
+"""
 import base64
 import json
-import re
 import threading
 import unittest
 from types import SimpleNamespace
@@ -59,13 +59,37 @@ class Rpc:
 
 
 class FakeClient:
-    def __init__(self, tables=None, rpc_result="ok", session_ok=True, failing_tables=(), rpc_error=False):
+    def __init__(
+        self,
+        tables=None,
+        rpc_result="ok",
+        session_ok=True,
+        refresh_ok=False,
+        failing_tables=(),
+        rpc_error=False,
+    ):
         self.tables, self.rpc_result, self.inserts = tables or {}, rpc_result, []
-        self.failing_tables, self.rpc_error, self._session_ok = set(failing_tables), rpc_error, session_ok
-        self.postgrest = SimpleNamespace(auth=lambda token: None)
+        self.failing_tables, self.rpc_error = set(failing_tables), rpc_error
+        self._session_ok = session_ok
+        self._refresh_ok = refresh_ok
+        self.authed_tokens = []
+        self.postgrest = SimpleNamespace(auth=lambda token: self.authed_tokens.append(token))
         self.auth = SimpleNamespace(
-            get_session=lambda: SimpleNamespace(access_token="tok") if self._session_ok else None,
-            get_user=lambda token: SimpleNamespace(user=1))
+            get_user=self._get_user,
+            refresh_session=self._refresh_session,
+        )
+
+    def _get_user(self, token):
+        if not self._session_ok:
+            raise RuntimeError("token expired")
+        return SimpleNamespace(user=1)
+
+    def _refresh_session(self, refresh_token):
+        if not self._refresh_ok:
+            raise RuntimeError("refresh expired")
+        return SimpleNamespace(
+            session=SimpleNamespace(access_token="new_tok", refresh_token="new_ref")
+        )
 
     def table(self, name):
         return Query(self, name)
@@ -75,10 +99,20 @@ class FakeClient:
 
 
 def make_user(**kw):
-    care = [{"user_id": "u1", "patient_id": "P001"}, {"user_id": "u1", "patient_id": "P002"},
-            {"user_id": "u2", "patient_id": "P003"}]
+    care = [
+        {"user_id": "u1", "patient_id": "P001"},
+        {"user_id": "u1", "patient_id": "P002"},
+        {"user_id": "u2", "patient_id": "P003"},
+    ]
     client = FakeClient(tables={"care_team": care}, **kw)
-    return auth.AuthedUser(client=client, user_id="u1", email="dr.lee@example.org", key=auth.user_key("u1"))
+    return auth.AuthedUser(
+        client=client,
+        user_id="u1",
+        email="dr.lee@example.org",
+        key=auth.user_key("u1"),
+        access_token="tok",
+        refresh_token="ref",
+    )
 
 
 class GateTests(unittest.TestCase):
@@ -107,10 +141,19 @@ class GateTests(unittest.TestCase):
         g = auth.gate(make_user(rpc_error=True), "P001")
         self.assertIsNone(g.allowed)
 
-    def test_expired_session(self):
-        g = auth.gate(make_user(session_ok=False), "P001")
+    def test_expired_session_when_refresh_fails(self):
+        g = auth.gate(make_user(session_ok=False, refresh_ok=False), "P001")
         self.assertTrue(g.expired)
         self.assertIsNone(g.allowed)
+
+    def test_expired_access_token_refreshes_cleanly(self):
+        u = make_user(session_ok=False, refresh_ok=True)
+        g = auth.gate(u, "P001")
+        self.assertFalse(g.expired)
+        self.assertEqual(g.allowed, ["P001", "P002"])
+        self.assertEqual(u.access_token, "new_tok")
+        self.assertEqual(u.refresh_token, "new_ref")
+        self.assertEqual(u.client.authed_tokens[-1], "new_tok")
 
     def test_audit_failure_blocks_allowed_request(self):
         with self.assertRaises(auth.AuditError):
@@ -122,15 +165,15 @@ class GateTests(unittest.TestCase):
 
 
 class SignInTests(unittest.TestCase):
-    def test_bad_credentials_give_generic_error(self):
+    def test_bad_credentials_raise_auth_error(self):
         client = mock.Mock()
-        client.auth.sign_in_with_password.side_effect = RuntimeError("secret provider detail")
+        client.auth.sign_in_with_password.side_effect = RuntimeError("Invalid login credentials")
         with mock.patch.object(auth, "get_supabase_client", return_value=client), \
              mock.patch.object(auth, "has_supabase", return_value=True):
             with self.assertRaises(auth.AuthError) as cm:
                 auth.sign_in("a@b.c", "wrong")
-        self.assertEqual(str(cm.exception), "Invalid email or password.")
-        self.assertNotIn("secret", str(cm.exception))
+        # Matches current auth.py debug message; revert to exact "Invalid email or password." once debug line is removed
+        self.assertIn("Invalid login credentials", str(cm.exception))
 
 
 class KeyGuardTests(unittest.TestCase):

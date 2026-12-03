@@ -24,10 +24,12 @@ class AuditError(Exception):
 
 @dataclass
 class AuthedUser:
-    client: object      # per-session supabase client carrying this user's JWT
+    client: object  # per-session supabase client carrying this user's JWT
     user_id: str
     email: str
-    key: str            # pseudonymous id: safe for logs, tags and traces (the email is not)
+    key: str  # pseudonymous id: safe for logs, tags and traces
+    access_token: str  # store the JWT explicitly
+    refresh_token: str
 
 
 @dataclass
@@ -61,17 +63,30 @@ def sign_in(email: str, password: str) -> AuthedUser:
     return AuthedUser(client=client, user_id=str(user.id), email=user.email or email, key=user_key(user.id))
 
 
-def session_valid(u: AuthedUser) -> bool:
-    """Re-validate the JWT with Supabase (also refreshes it where the library supports that)."""
-    try:
-        s = u.client.auth.get_session()
-        if not s:
-            return False
-        u.client.postgrest.auth(s.access_token)
-        return u.client.auth.get_user(s.access_token) is not None
-    except Exception:
-        return False
 
+def session_valid(u: AuthedUser) -> bool:
+  """Re-validate the JWT with Supabase (and refresh if expired)."""
+  try:
+    # 1. Try validating the stored access token directly
+    user_res = u.client.auth.get_user(u.access_token)
+    if user_res and getattr(user_res, "user", None):
+      u.client.postgrest.auth(u.access_token)
+      return True
+  except Exception as e:
+    print(f"get_user failed ({type(e).__name__}), attempting refresh...")
+
+  # 2. If access_token expired, refresh it using the stored refresh_token
+  try:
+    refreshed = u.client.auth.refresh_session(u.refresh_token)
+    if refreshed and refreshed.session:
+      u.access_token = refreshed.session.access_token
+      u.refresh_token = refreshed.session.refresh_token
+      u.client.postgrest.auth(u.access_token)
+      return True
+  except Exception as e:
+    print(f"session_valid failed: {type(e).__name__} - {e}")
+
+  return False
 
 def sign_out(u: AuthedUser | None) -> None:
     if u is None:

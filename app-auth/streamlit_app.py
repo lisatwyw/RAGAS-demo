@@ -110,15 +110,28 @@ def login_view():
     if st.session_state.get("flash"):
         st.warning(st.session_state.pop("flash"))
     with st.form("login_form"):
-        email = st.text_input("Email", value="hello@mcg.ca")
-        password = st.text_input("Password", type="password", value="1234")
+        email = st.text_input("Email", value="admin@mcg.ca")
+        password = st.text_input("Password", type="password", value="6669")
         go = st.form_submit_button("Sign in", type="primary", use_container_width=True)
     if go:
         try:
-            st.session_state.user = sign_in(email, password)
-            st.rerun()
-        except AuthError as e:
-            st.error(str(e))
+        st.session_state.user = sign_in(email, password)
+        st.rerun()
+        except AuthApiError as e:
+        st.error(f"AuthApiError ({e.status}): {e.message}")
+        with st.expander("Debug Details", expanded=True):
+            st.json({
+                "name": e.name,
+                "status": e.status,
+                "code": getattr(e, "code", None),
+                "message": e.message,
+                "args": str(e.args),
+            })
+            st.code(traceback.format_exc())
+        except Exception as e:
+        st.error(f"Unexpected {type(e).__name__}: {e}")
+        with st.expander("Debug Details", expanded=True):
+            st.code(traceback.format_exc())
 
 
 user = st.session_state.get("user")

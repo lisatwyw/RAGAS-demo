@@ -29,5 +29,5 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run offline multi-user & safety tests
-        run: PYTHONPATH=. python -m unittest scripts/test_multiuser.py -v
+        run: PYTHONPATH=. python -m unittest scripts/test_multuser.py -v
 

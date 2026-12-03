@@ -51,7 +51,10 @@ def sign_in(email: str, password: str) -> AuthedUser:
         session, user = res.session, res.user
     except Exception as e:
         print(f"sign-in failed: {type(e).__name__}")  # type only: never log credentials or provider details
-        raise AuthError("Invalid email or password.") from None
+        #raise AuthError("Invalid email or password.") from None
+        raise AuthError(f"Supabase error: {type(e).__name__} - {e}") from e
+
+
     if session is None or user is None:
         raise AuthError("Invalid email or password.")
     client.postgrest.auth(session.access_token)  # make table queries run AS this user, so RLS applies

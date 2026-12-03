@@ -60,8 +60,13 @@ def sign_in(email: str, password: str) -> AuthedUser:
     if session is None or user is None:
         raise AuthError("Invalid email or password.")
     client.postgrest.auth(session.access_token)  # make table queries run AS this user, so RLS applies
-    return AuthedUser(client=client, user_id=str(user.id), email=user.email or email, key=user_key(user.id))
-
+    return AuthedUser(  client=client, 
+                        user_id=str(user.id), 
+                        email=user.email or email,    
+                        key=user_key(user.id),
+                        access_token=session.access_token,
+                        refresh_token=session.refresh_token,
+                        )
 
 
 def session_valid(u: AuthedUser) -> bool:

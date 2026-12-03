@@ -115,23 +115,23 @@ def login_view():
         go = st.form_submit_button("Sign in", type="primary", use_container_width=True)
     if go:
         try:
-        st.session_state.user = sign_in(email, password)
-        st.rerun()
+            st.session_state.user = sign_in(email, password)
+            st.rerun()
         except AuthApiError as e:
-        st.error(f"AuthApiError ({e.status}): {e.message}")
-        with st.expander("Debug Details", expanded=True):
-            st.json({
-                "name": e.name,
-                "status": e.status,
-                "code": getattr(e, "code", None),
-                "message": e.message,
-                "args": str(e.args),
-            })
-            st.code(traceback.format_exc())
+            st.error(f"AuthApiError ({e.status}): {e.message}")
+            with st.expander("Debug Details", expanded=True):
+                st.json({
+                    "name": e.name,
+                    "status": e.status,
+                    "code": getattr(e, "code", None),
+                    "message": e.message,
+                    "args": str(e.args),
+                })
+                st.code(traceback.format_exc())
         except Exception as e:
-        st.error(f"Unexpected {type(e).__name__}: {e}")
-        with st.expander("Debug Details", expanded=True):
-            st.code(traceback.format_exc())
+            st.error(f"Unexpected {type(e).__name__}: {e}")
+            with st.expander("Debug Details", expanded=True):
+                st.code(traceback.format_exc())
 
 
 user = st.session_state.get("user")

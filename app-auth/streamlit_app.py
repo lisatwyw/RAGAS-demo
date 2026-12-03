@@ -20,6 +20,8 @@ sys.path.append(str(sibling_dir))
 
 from tools import CITE_RE
 
+import traceback 
+from supabase_auth.errors import AuthApiError
 # --------------------------------------------------
 # Configuration
 # --------------------------------------------------

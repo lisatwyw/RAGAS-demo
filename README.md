@@ -15,7 +15,7 @@ Agentic RAG for longitudinal clinical-record review, built on **synthetic patien
 | Version | What it is | Live demo |
 | :-- | :-- | :-- |
 | **v1** (`v1.0.0`, branch `release/v1`) | RAGAS demo. No sign-in; per-session rate limit | [Posit Connect Cloud](https://lisatwyw-ragas-demo.share.connect.posit.cloud) |
-| **v2** (`v2.0.0`, `main`) | Adds Supabase authentication, per-patient authorization, audit log, concurrency limits |  |
+| **v2** (`v2.0.0`, `main`) | Adds Supabase authentication, per-patient authorization, audit log, concurrency limits | [Posit Connect Cloud](https://lisatwyw-ragas-with-auth.share.connect.posit.cloud) |
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed and why.
 

@@ -1,0 +1,5 @@
+{
+  "name": "RAGAS-demo",
+  "image": "://microsoft.com",
+  "postCreateCommand": "pip install --user -r app-auth/requirements.txt"
+}

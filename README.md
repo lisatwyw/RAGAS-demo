@@ -1,6 +1,6 @@
 # RAGAS-demos
 
-Agentic RAG for longitudinal clinical-record review, built on **synthetic patients only**. Not medical advice.
+[Agentic](doc/intro.md) RAG for longitudinal clinical-record review, built on **synthetic patients only**. Not medical advice.
 
 | Library | Role in this project |
 | :-- | :-- |
@@ -8,7 +8,7 @@ Agentic RAG for longitudinal clinical-record review, built on **synthetic patien
 | LangGraph | Orchestrates the agent as a graph: execution takes different paths depending on the situation |
 | LangSmith | Tracing, testing and debugging, with PHI-redacting hooks |
 | RAGAS | Evaluates how well the RAG pipeline works |
-| Supabase (v2) | Sign-in, per-user patient access (row-level security), audit log, shared usage limits |
+| [Supabase (v2)](doc/supabase.md) | Sign-in, per-user patient access (row-level security), audit log, shared usage limits |
 
 ## Versions
 
@@ -25,20 +25,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed and why.
 
 <br/>
 
-## How a request flows (v2)
 
-```mermaid
-flowchart LR
-    U[Clinician] --> L[Sign in with Supabase Auth]
-    L --> G{gate}
-    G -->|session expired| L
-    G -->|patient not assigned| X[DENY and audit]
-    G -->|over usage limit| R[RATE_LIMITED and audit]
-    G -->|ok| A[ALLOW and audit]
-    A --> AG[LangGraph agent]
-```
-
-Authorization is checked twice: once in `gate()` against the user's `care_team` rows (enforced by Postgres row-level security), and again inside the agent's `guard` node, which refuses any patient not in the user's authorized list.
 
 <details>
 

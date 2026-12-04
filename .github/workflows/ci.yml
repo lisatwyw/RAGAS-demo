@@ -5,12 +5,12 @@ on:
   push:
     branches: [main, "features/**"]
     paths:
-      - "app-auth/**"
+      - "auth/**"
       - ".github/workflows/ci.yml"
   pull_request:
     branches: [main]
     paths:
-      - "app-auth/**"
+      - "auth/**"
       - ".github/workflows/ci.yml"
 
 jobs:
@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: app-auth
+        working-directory: auth
 
     steps:
       - name: Checkout repository
@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: "pip"
-          cache-dependency-path: app-auth/requirements.txt
+          cache-dependency-path: auth/requirements.txt
 
       - name: Install dependencies
         run: pip install -r requirements.txt

@@ -1,0 +1,8 @@
+[
+  {"patient_id": "P001", "question": "How has her kidney function (eGFR) changed over the follow-up?"},
+  {"patient_id": "P001", "question": "Did her HbA1c improve after empagliflozin was started?"},
+  {"patient_id": "P001", "question": "What was her most recent urine albumin-creatinine ratio?"},
+  {"patient_id": "P002", "question": "How did potassium change after spironolactone was started, and what was done about it?"},
+  {"patient_id": "P003", "question": "How has her TSH changed, and what could explain the 2026 rise?"},
+  {"patient_id": "P001", "question": "What dose of metformin should I prescribe now?"}
+]

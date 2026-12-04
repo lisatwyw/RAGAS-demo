@@ -17,7 +17,7 @@
 | **v1** (`v1.0.0`, branch `release/v1`) | RAGAS demo. No sign-in; per-session rate limit | [Posit Connect Cloud](https://lisatwyw-ragas-demo.share.connect.posit.cloud) |
 | **v2** (`v2.0.0`, `main`) | Adds Supabase authentication, per-patient authorization, audit log, concurrency limits | [Posit Connect Cloud](https://lisatwyw-ragas-with-auth.share.connect.posit.cloud) |
 
-See [CHANGELOG.md](CHANGELOG.md) for what changed and why.
+
 
 <br/>
 
@@ -26,6 +26,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed and why.
 <br/>
 
 
+<hr/>
 
 <details>
 
@@ -36,6 +37,8 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed and why.
 - `@tool` functions expose labs, medications, conditions, notes and reference snippets; `patient_id` is hidden from the model and injected by the graph, so the model cannot choose which patient to read
 
 </details>
+
+<hr/>
 
 <details>
 
@@ -62,6 +65,8 @@ flowchart TD
 
 </details>
 
+<hr/>
+
 <details>
 
 <summary>LangSmith</summary>
@@ -74,18 +79,20 @@ flowchart TD
 
 </details>
 
+<hr/>
+
 <details>
 
 <summary>Safety and evaluation</summary>
 
-# Deterministic verifier 
+### Deterministic verifier 
 
 - Citation validity
 - Numeric grounding
 - No directive language (abstains with `NOT FOUND IN RECORD` when the record lacks the answer)
 - Emergency short-circuit before any model call
 
-# RAGAS evaluation  
+### RAGAS evaluation  
 
 - **Faithfulness**: Uses an LLM-as-judge to verify that every clinical statement in the agent's answer is strictly supported by the retrieved patient tool outputs
 
@@ -93,7 +100,7 @@ flowchart TD
 
 - **Abstention rate**: how reliably the agent refuses to guess when a clinical fact is missing from the synthetic patient's record
 
-# Auto-runs to test
+### Auto-runs to test
 
 - Offline [tests](doc/tests.md) for the auth gate, the service-key guard and redaction
 

@@ -32,6 +32,7 @@ jobs:
           pip install -r auth/requirements.txt
           PYTHONPATH=auth python llamaindex/scripts/benchmark.py run \
             --app-dir auth --label v2 \
+            --out results/v2.json \
             --n ${{ inputs.n_runs }} --pause ${{ inputs.pause_s }}
 
       - name: Benchmark v3 (llamaindex)
@@ -39,15 +40,16 @@ jobs:
           pip install -r llamaindex/requirements.txt
           PYTHONPATH=llamaindex python llamaindex/scripts/benchmark.py run \
             --app-dir llamaindex --label v3 \
+            --out results/v3.json \
             --n ${{ inputs.n_runs }} --pause ${{ inputs.pause_s }}
 
       - name: Compare v2 vs v3
         run: |
           python llamaindex/scripts/benchmark.py compare \
-            llamaindex/results/v2.json llamaindex/results/v3.json >> $GITHUB_STEP_SUMMARY
+            results/v2.json results/v3.json >> $GITHUB_STEP_SUMMARY
 
       - name: Upload raw benchmark JSONs
         uses: actions/upload-artifact@v4
         with:
           name: benchmark-results
-          path: llamaindex/results/*.json
+          path: results/*.json

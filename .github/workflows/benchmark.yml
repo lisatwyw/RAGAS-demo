@@ -30,14 +30,14 @@ jobs:
       - name: Benchmark v2 (app-auth / LangGraph)
         run: |
           pip install -r app-auth/requirements.txt
-          PYTHONPATH=app-auth python app-llamaindex/benchmark.py run \
+          PYTHONPATH=app-auth python app-llamaindex/scripts/benchmark.py run \
             --app-dir app-auth --label v2 \
             --n ${{ inputs.n_runs }} --pause ${{ inputs.pause_s }}
 
       - name: Benchmark v3 (app-llamaindex)
         run: |
           pip install -r app-llamaindex/requirements.txt
-          PYTHONPATH=app-llamaindex python app-llamaindex/benchmark.py run \
+          PYTHONPATH=app-llamaindex python app-llamaindex/scripts/benchmark.py run \
             --app-dir app-llamaindex --label v3 \
             --n ${{ inputs.n_runs }} --pause ${{ inputs.pause_s }}
 

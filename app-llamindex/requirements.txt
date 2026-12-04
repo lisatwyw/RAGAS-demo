@@ -1,0 +1,8 @@
+streamlit
+supabase>=2.34,<3
+llama-index-core
+llama-index-llms-google-genai
+llama-index-embeddings-google-genai
+langsmith
+python-dotenv
+ 

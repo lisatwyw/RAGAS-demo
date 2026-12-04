@@ -38,8 +38,10 @@
 13. When ```n``` threads initialize the redactor simultaneously, ensure a half-built list never lets a patient name slip through unredacted.
 
 
-d
+
+
 <details>
+
 <summary> RPC (Remote Procedure Call) </summary> 
 
 - ```threading.Lock``` in ```safety.py``` coordinates threads inside one Python process

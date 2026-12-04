@@ -1,9 +1,43 @@
 # Introduction
 
-## LangGraph explained
+## LangGraph for a verification agent
 
+### Dynamic loop
+
+Verification agent chooses which tool to call and what arguments to pass:
+
+- ```get_lab_trend("eGFR", start_date="2025-01-01")```
+- ```get_medication_history(drug="metformin")``` 
+- ```search_notes("why was metformin reduced")```
+
+Agent also chooses sequence to use these calls; for example, it dynamically decides to review lab data first and then medication history before terminating the review process:
+
+e.g. 
+```
+agent → tools (labs) → agent → tools (meds) → agent → verify
+```
+
+Or, when budget exhausted, agent terminates:
+
+```
+agent → tools → agent → [budget exhausted, no tools] → verify
+```
+
+
+### Revision loop:
+
+When ```verify``` returns ```needs_revision```, agent is called again 
+
+
+
+
+
+<details>
+
+<summary> LangGraph explained</summary>
 
 **Toy example: a customer support agent**
+
 
 <table>
 <tr>
@@ -77,6 +111,7 @@ print(result["answer"])
 </tr>
 </table>
 
+
 ```mermaid
 flowchart TD
     A([START: Customer Question]) --> B[Classify Question]
@@ -88,3 +123,11 @@ flowchart TD
     F --> H([END])
     G --> H
 ```
+
+</details>
+
+
+## LangSmith
+
+
+```observability.py``` implements logging of the verification agent  

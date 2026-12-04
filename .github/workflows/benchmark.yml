@@ -27,27 +27,27 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Benchmark v2 (app-auth / LangGraph)
+      - name: Benchmark v2 (auth / LangGraph)
         run: |
-          pip install -r app-auth/requirements.txt
-          PYTHONPATH=app-auth python app-llamaindex/scripts/benchmark.py run \
-            --app-dir app-auth --label v2 \
+          pip install -r auth/requirements.txt
+          PYTHONPATH=auth python llamaindex/scripts/benchmark.py run \
+            --app-dir auth --label v2 \
             --n ${{ inputs.n_runs }} --pause ${{ inputs.pause_s }}
 
-      - name: Benchmark v3 (app-llamaindex)
+      - name: Benchmark v3 (llamaindex)
         run: |
-          pip install -r app-llamaindex/requirements.txt
-          PYTHONPATH=app-llamaindex python app-llamaindex/scripts/benchmark.py run \
-            --app-dir app-llamaindex --label v3 \
+          pip install -r llamaindex/requirements.txt
+          PYTHONPATH=llamaindex python llamaindex/scripts/benchmark.py run \
+            --app-dir llamaindex --label v3 \
             --n ${{ inputs.n_runs }} --pause ${{ inputs.pause_s }}
 
       - name: Compare v2 vs v3
         run: |
-          python app-llamaindex/scripts/benchmark.py compare \
-            app-llamaindex/results/v2.json app-llamaindex/results/v3.json >> $GITHUB_STEP_SUMMARY
+          python llamaindex/scripts/benchmark.py compare \
+            llamaindex/results/v2.json llamaindex/results/v3.json >> $GITHUB_STEP_SUMMARY
 
       - name: Upload raw benchmark JSONs
         uses: actions/upload-artifact@v4
         with:
           name: benchmark-results
-          path: app-llamaindex/results/*.json
+          path: llamaindex/results/*.json

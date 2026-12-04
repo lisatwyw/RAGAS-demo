@@ -4,8 +4,14 @@ name: Offline Safety & Auth Tests
 on:
   push:
     branches: [main, "features/**"]
+    paths:
+      - "app-auth/**"
+      - ".github/workflows/ci.yml"
   pull_request:
     branches: [main]
+    paths:
+      - "app-auth/**"
+      - ".github/workflows/ci.yml"
 
 jobs:
   unit-tests:

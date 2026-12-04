@@ -16,6 +16,7 @@
 | :-- | :-- | :-- |
 | **v1** (`v1.0.0`, branch `release/v1`) | RAGAS demo. No sign-in; per-session rate limit | [Posit Connect Cloud](https://lisatwyw-ragas-demo.share.connect.posit.cloud) |
 | **v2** (`v2.0.0`, `main`) | Adds Supabase authentication, per-patient authorization, audit log, concurrency limits | [Posit Connect Cloud](https://lisatwyw-ragas-with-auth.share.connect.posit.cloud) |
+| **v3** (`v3.0.0`, `main`) | - Uses LlamaIndex as RAG engine<br>- Evaluation comparing v2 with v3 | [Posit Connect Cloud](https://lisatwyw-llamaindex.share.connect.posit.cloud) |
 
 
 

@@ -43,7 +43,7 @@ jobs:
 
       - name: Compare v2 vs v3
         run: |
-          python app-llamaindex/benchmark.py compare \
+          python app-llamaindex/scripts/benchmark.py compare \
             app-llamaindex/results/v2.json app-llamaindex/results/v3.json >> $GITHUB_STEP_SUMMARY
 
       - name: Upload raw benchmark JSONs
